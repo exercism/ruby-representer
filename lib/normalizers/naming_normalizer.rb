@@ -1,4 +1,4 @@
-require 'parser/current'
+require 'parser'
 
 # class Normalize < Parser::AST::Processor
 class NamingNormalizer < Parser::TreeRewriter
@@ -12,8 +12,8 @@ class NamingNormalizer < Parser::TreeRewriter
 
   def call
     buffer = Parser::Source::Buffer.new('', source: original_code)
-    builder = RuboCop::AST::Builder.new
-    ast = Parser::CurrentRuby.new(builder).parse(buffer)
+    builder = RuboCop::AST::BuilderPrism.new
+    ast = Prism::Translation::Parser40.new(builder).parse(buffer)
     rewrite(buffer, ast)
   end
 

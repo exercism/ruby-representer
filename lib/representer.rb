@@ -1,7 +1,7 @@
 require 'mandate'
 require 'json'
 require 'rubocop'
-require 'parser/current'
+require 'prism'
 
 require_relative 'normalizers/naming_normalizer'
 

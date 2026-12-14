@@ -12,8 +12,8 @@ class GenerateRepresentation
 
     # Write it out
     buffer = Parser::Source::Buffer.new('', source: code)
-    builder = RuboCop::AST::Builder.new
-    ast = Parser::CurrentRuby.new(builder).parse(buffer)
+    builder = RuboCop::AST::BuilderPrism.new
+    ast = Prism::Translation::Parser40.new(builder).parse(buffer)
 
     # Slim it down
 

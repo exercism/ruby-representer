@@ -1,7 +1,7 @@
 require 'json'
 require 'cgi'
 require 'rubocop'
-require 'parser/current'
+require 'prism'
 
 exercise_slug = ARGV[0]
 path = Pathname.new(ARGV[1])
@@ -11,8 +11,8 @@ analysis = JSON.parse(File.read(path / "analysis.json"))
 
 buffer        = Parser::Source::Buffer.new(nil)
 buffer.source = code_to_analyze
-builder       = RuboCop::AST::Builder.new
-parser        = Parser::CurrentRuby.new(builder)
+builder       = RuboCop::AST::BuilderPrism.new
+parser        = Prism::Translation::Parser40.new(builder)
 ast           =  parser.parse(buffer)
 
 representation = ast.to_s.tr("\n", " ").squeeze(" ").gsub('"', '\"')

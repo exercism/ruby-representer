@@ -12,8 +12,8 @@ class Representation
 
   def ast
     buffer = Parser::Source::Buffer.new('', source: processed_code)
-    builder = RuboCop::AST::Builder.new
-    ast = Parser::CurrentRuby.new(builder).parse(buffer)
+    builder = RuboCop::AST::BuilderPrism.new
+    ast = Prism::Translation::Parser40.new(builder).parse(buffer)
 
     # Slim it down
     ast.to_s.tr("\n", '')
